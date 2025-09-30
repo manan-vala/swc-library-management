@@ -1,0 +1,21 @@
+<% layout("/layouts/boilerplate") -%>
+<div class="retrieve">
+  <form action="/shelf?_method=PUT" method="POST">
+    <div>
+      <label for="shelfId">Shelf Id :</label>
+      <input type="number" id="shelfId" name="shelfId">
+    </div>
+    <div>
+      <label for="tokenId">Token Id :</label>
+      <input type="number" id="tokenId" name="tokenId">
+    </div>
+    <button>Submit</button>
+  </form>
+</div>
+<div class="flash">
+  <% if(message) {%>
+  <p>
+    <%= message %>
+  </p>
+  <% } %>
+</div>

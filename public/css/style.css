@@ -1,0 +1,30 @@
+.options {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: start;
+}
+
+/* .options a {
+    text-decoration: none;
+} */
+
+.main {
+    padding-top: 1rem;
+    display: flex;
+    gap: 10px;
+}
+
+.flash {
+    font-style: italic;
+}
+
+.retrieve {
+    display: flex;
+}
+
+.retrieve form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}

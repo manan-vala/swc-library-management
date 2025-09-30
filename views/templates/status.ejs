@@ -1,0 +1,17 @@
+<% layout("/layouts/boilerplate") -%>
+<div>
+  <div>
+    <h3>Total shelves</h3>
+    <p>
+      <%= SHELVES %>
+    </p>
+  </div>
+  <h3>Occupied</h3>
+  <p>Total occupied : <%= occupied.length %>
+  </p>
+  <% for(let i=0; i<occupied.length; i++) { %>
+  <span>
+    <%= occupied[i] %>
+  </span>
+  <% } %>
+</div>

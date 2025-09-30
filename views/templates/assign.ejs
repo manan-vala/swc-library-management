@@ -1,0 +1,14 @@
+<% layout("/layouts/boilerplate") -%>
+    <div>
+      <% if (data.available) { %>
+      <p>Assigned Table: <%= data.shelfId %>
+      </p>
+      <p>Token No. : <%= data.token %>
+      </p>
+      <% } else { %>
+
+      <p>
+        <%= data.text %>
+      </p>
+      <% } %>
+    </div>
