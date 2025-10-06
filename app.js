@@ -53,6 +53,7 @@ let shelves = Array.from({ length: SHELVES }, (_, i) => ({
   id: i + 1,
   isAvailable: true,
   token: null,
+  user: "",
 }));
 
 function generateToken() {
@@ -85,6 +86,7 @@ app.post("/shelf/assign", isLoggedIn, (req, res) => {
     available: false,
     shelfId: null,
     token: null,
+    user: "",
   };
 
   for (let i = 0; i < shelves.length; i++) {
@@ -92,9 +94,11 @@ app.post("/shelf/assign", isLoggedIn, (req, res) => {
       data.available = true;
       data.shelfId = shelves[i].id;
       data.token = generateToken();
+      data.user = req.user;
 
       shelves[i].isAvailable = false;
       shelves[i].token = data.token;
+      shelves[i].user = req.user.username;
       break;
     }
   }
@@ -122,7 +126,7 @@ app.get("/shelf/retrieve", (req, res) => {
   res.render("templates/retrieve", { message });
 });
 
-app.put("/shelf", (req, res) => {
+app.put("/shelf", isLoggedIn, (req, res) => {
   let { shelfId, tokenId } = req.body;
   shelfId = parseInt(shelfId, 10);
   tokenId = parseInt(tokenId, 10);
@@ -139,6 +143,11 @@ app.put("/shelf", (req, res) => {
     return res.status(400).redirect("/shelf/retrieve");
   }
 
+  if (shelf.user !== req.user.username) {
+    req.flash("error", "This shelf does not belong to you.");
+    return res.status(403).redirect("/shelf/retrieve");
+  }
+
   let tokenCheck = shelf.token == tokenId;
 
   if (!tokenCheck) {
@@ -148,6 +157,7 @@ app.put("/shelf", (req, res) => {
 
   shelf.isAvailable = true;
   shelf.token = null;
+  shelf.user = "";
 
   req.flash("success", "Shelf successfully emptied.");
   res.redirect("/shelf");
@@ -161,7 +171,7 @@ app.get("/user/login", (req, res) => {
   res.render("templates/user/login");
 });
 
-app.post("/auth/register", (req, res) => {
+app.post("/auth/register", (req, res, next) => {
   const { username, password } = req.body;
 
   if (users.find((u) => u.username === username)) {
@@ -186,6 +196,7 @@ app.post(
   passport.authenticate("local", {
     successRedirect: "/shelf",
     failureRedirect: "/user/login",
+    failureFlash: true,
   })
 );
 
@@ -206,7 +217,8 @@ app.get("/shelf/status", (req, res) => {
 });
 
 app.get("/config", (req, res) => {
-  res.send("config");
+  const safeUsers = users.map((u) => ({ id: u.id, username: u.username }));
+  res.render("templates/config", { users: safeUsers });
 });
 
 app.listen(port, () => {

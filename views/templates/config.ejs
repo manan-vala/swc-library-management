@@ -1,0 +1,29 @@
+<% layout("/layouts/boilerplate") -%>
+
+<div class="container">
+  <h2>Registered Users</h2>
+
+  <p>Total users: <%= users.length %>
+  </p>
+
+  <table style="border-collapse: collapse; width: 100%;">
+    <thead>
+      <tr>
+        <th style="text-align: left; padding: 8px; border-bottom: 1px solid #ddd;">ID</th>
+        <th style="text-align: left; padding: 8px; border-bottom: 1px solid #ddd;">Username</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% users.forEach(function(u){ %>
+      <tr>
+        <td style="padding: 8px; border-bottom: 1px solid #eee;">
+          <%= u.id %>
+        </td>
+        <td style="padding: 8px; border-bottom: 1px solid #eee;">
+          <%= u.username %>
+        </td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
